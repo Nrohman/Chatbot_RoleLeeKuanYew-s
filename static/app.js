@@ -19,7 +19,9 @@ const CATEGORY_ICONS = {
 
 const el = {
   sidebar: document.getElementById("sidebar"),
+  sidebarBackdrop: document.getElementById("sidebarBackdrop"),
   toggleSidebarBtn: document.getElementById("toggleSidebarBtn"),
+  closeSidebarBtn: document.getElementById("closeSidebarBtn"),
   exampleList: document.getElementById("exampleList"),
   statDocs: document.getElementById("statDocs"),
   statRecall: document.getElementById("statRecall"),
@@ -153,7 +155,7 @@ async function sendQuestion(question) {
 
   appendMessage("user", question);
   el.messageInput.value = "";
-  el.sidebar.classList.remove("open");
+  setSidebarOpen(false);
 
   try {
     const resp = await fetch("/api/chat", {
@@ -282,8 +284,18 @@ el.exportBtn.addEventListener("click", () => {
   URL.revokeObjectURL(url);
 });
 
-el.toggleSidebarBtn.addEventListener("click", () => el.sidebar.classList.toggle("open"));
-el.openArchiveBtn.addEventListener("click", () => el.archiveModal.classList.remove("hidden"));
+function setSidebarOpen(open) {
+  el.sidebar.classList.toggle("open", open);
+  el.sidebarBackdrop?.classList.toggle("hidden", !open);
+}
+
+el.toggleSidebarBtn.addEventListener("click", () => setSidebarOpen(!el.sidebar.classList.contains("open")));
+el.closeSidebarBtn?.addEventListener("click", () => setSidebarOpen(false));
+el.sidebarBackdrop?.addEventListener("click", () => setSidebarOpen(false));
+el.openArchiveBtn.addEventListener("click", () => {
+  setSidebarOpen(false);
+  el.archiveModal.classList.remove("hidden");
+});
 el.closeArchiveBtn.addEventListener("click", () => el.archiveModal.classList.add("hidden"));
 
 el.settingsBtn.addEventListener("click", () => {

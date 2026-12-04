@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf8f4" />
   <title>What Would Lee Kuan Yew Do?</title>
   <link rel="icon" type="image/jpeg" href="/static/lky-portrait.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,14 +13,16 @@
 </head>
 <body>
   <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
     <!-- Clean, Focused Sidebar -->
     <aside class="sidebar" id="sidebar">
       <div class="brand">
         <img src="/static/lky-portrait.jpg" alt="Lee Kuan Yew Portrait" class="brand-avatar" />
-        <div>
+        <div class="brand-text">
           <h1>What Would LKY Do?</h1>
           <p class="brand-sub">Speeches · Memoirs · Interviews</p>
         </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Close menu">✕</button>
       </div>
 
       <div class="sidebar-group">
