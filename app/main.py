@@ -132,6 +132,7 @@ def get_retriever() -> HybridRetriever:
 
 
 @app.get("/")
+@app.get("/api/index", include_in_schema=False)
 async def serve_index():
     index_file = STATIC_DIR / "index.html"
     if not index_file.exists():
