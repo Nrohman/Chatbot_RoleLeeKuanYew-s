@@ -2,13 +2,13 @@
 
 Before submitting:
 1. Verify `https://github.com/Nrohman/Chatbot_RoleLeeKuanYew-s` opens cleanly in an **Incognito / Signed Out** browser window (visibility = Public).
-2. Deploy to **Hugging Face Spaces (Docker)** or **Render** (see `README.md`), then replace `<YOUR-PUBLIC-DEMO-URL>` below.
+2. Live Demo is deployed at `https://chatbot-role-lee-kuan-yew-s.vercel.app`.
 
 ---
 
 ## Field 1: Lee Kuan Yew Chatbot Implementation *
 
-**Live Demo:** `<YOUR-PUBLIC-DEMO-URL>`
+**Live Demo:** https://chatbot-role-lee-kuan-yew-s.vercel.app
 
 I built **"What Would Lee Kuan Yew Do?"**, a lightweight, archive-grounded RAG chatbot powered by **FastAPI**, **Hybrid RAG (BM25 + TF-IDF Sparse Dot + Concept Expansion + Weighted RRF)**, and a multi-provider LLM router (**Google Gemini / Groq / OpenAI / Ollama / Zero-Compute Archive Fallback**).
 
