@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
 import time
-from contextlib import asynccontextmanager
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
@@ -21,7 +21,7 @@ from app.config import (
     get_settings,
     resolve_provider,
 )
-from app.llm import close_http_client, generate_lky_response
+from app.llm import generate_lky_response
 from app.rag import HybridRetriever, build_contextual_query, compute_lexical_overlap
 
 
@@ -96,23 +96,14 @@ EXAMPLE_PROMPTS = [
 
 retriever: HybridRetriever | None = None
 
-
-@asynccontextmanager
-async def lifespan(_: FastAPI):
-    global retriever
-    retriever = HybridRetriever(DATA_PATH)
-    yield
-    await close_http_client()
-
-
 app = FastAPI(
     title="What Would Lee Kuan Yew Do? — RAG Chatbot",
     description="Grounded conversational AI trained on Lee Kuan Yew's speeches, memoirs, and interviews.",
-    version="1.1.0",
-    lifespan=lifespan,
+    version="1.2.0",
 )
 
-app.add_middleware(GZipMiddleware, minimum_size=500)
+if not os.getenv("VERCEL"):
+    app.add_middleware(GZipMiddleware, minimum_size=500)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],

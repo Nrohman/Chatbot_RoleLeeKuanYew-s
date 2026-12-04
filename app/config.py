@@ -45,7 +45,7 @@ def get_settings() -> Settings:
         ollama_base_url=os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434").strip().rstrip("/"),
         ollama_model=os.getenv("OLLAMA_MODEL", "llama3.2").strip(),
         enable_api_embeddings=os.getenv("ENABLE_API_EMBEDDINGS", "false").strip().lower() == "true",
-        port=int(os.getenv("PORT", "8000")),
+        port=int(os.getenv("PORT") or "8000"),
     )
 
 

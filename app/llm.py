@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from dataclasses import dataclass
 from typing import Any
 
@@ -12,16 +13,23 @@ from app.persona import LKY_SYSTEM_PROMPT, build_user_prompt
 from app.rag import RetrievedChunk
 
 _http_client: httpx.AsyncClient | None = None
+_http_loop: asyncio.AbstractEventLoop | None = None
 
 
 def get_http_client() -> httpx.AsyncClient:
-    """Reuse a single HTTP/2-capable connection pool across LLM requests."""
-    global _http_client
-    if _http_client is None or _http_client.is_closed:
+    """Reuse an AsyncClient within the active event loop (safe across serverless loops)."""
+    global _http_client, _http_loop
+    current_loop = asyncio.get_running_loop()
+    if (
+        _http_client is None
+        or _http_client.is_closed
+        or _http_loop is not current_loop
+    ):
         _http_client = httpx.AsyncClient(
             timeout=45.0,
             limits=httpx.Limits(max_keepalive_connections=10, max_connections=20),
         )
+        _http_loop = current_loop
     return _http_client
 
 
