@@ -1,0 +1,702 @@
+{
+  "generated_at": "2026-12-04T14:06:01.678408+00:00",
+  "corpus_documents": 20,
+  "corpus_chunks": 40,
+  "retrieval_summary": {
+    "count": 25,
+    "hit_rate_at_1": 0.92,
+    "hit_rate_at_3": 0.92,
+    "hit_rate_at_5": 0.96,
+    "mean_recall_at_5": 0.9067,
+    "mrr": 0.928
+  },
+  "retrieval_hard_summary": {
+    "count": 10,
+    "hit_rate_at_1": 0.8,
+    "hit_rate_at_3": 0.8,
+    "hit_rate_at_5": 0.9,
+    "mean_recall_at_5": 0.8,
+    "mrr": 0.82
+  },
+  "negative_control_summary": {
+    "negative_count": 5,
+    "abstention_rate": 1.0,
+    "in_domain_pass_rate": 1.0
+  },
+  "retrieval_ablation": {
+    "overall": {
+      "hybrid_rrf": {
+        "count": 25,
+        "hit_rate_at_1": 0.92,
+        "hit_rate_at_3": 0.92,
+        "hit_rate_at_5": 0.96,
+        "mean_recall_at_5": 0.9067,
+        "mrr": 0.928
+      },
+      "bm25_only": {
+        "count": 25,
+        "hit_rate_at_1": 0.88,
+        "hit_rate_at_3": 0.88,
+        "hit_rate_at_5": 0.92,
+        "mean_recall_at_5": 0.8467,
+        "mrr": 0.89
+      },
+      "tfidf_only": {
+        "count": 25,
+        "hit_rate_at_1": 0.92,
+        "hit_rate_at_3": 0.92,
+        "hit_rate_at_5": 0.96,
+        "mean_recall_at_5": 0.9067,
+        "mrr": 0.93
+      }
+    },
+    "standard": {
+      "hybrid_rrf": {
+        "count": 15,
+        "hit_rate_at_1": 1.0,
+        "hit_rate_at_3": 1.0,
+        "hit_rate_at_5": 1.0,
+        "mean_recall_at_5": 0.9778,
+        "mrr": 1.0
+      },
+      "bm25_only": {
+        "count": 15,
+        "hit_rate_at_1": 1.0,
+        "hit_rate_at_3": 1.0,
+        "hit_rate_at_5": 1.0,
+        "mean_recall_at_5": 0.9444,
+        "mrr": 1.0
+      },
+      "tfidf_only": {
+        "count": 15,
+        "hit_rate_at_1": 1.0,
+        "hit_rate_at_3": 1.0,
+        "hit_rate_at_5": 1.0,
+        "mean_recall_at_5": 0.9778,
+        "mrr": 1.0
+      }
+    },
+    "hard": {
+      "hybrid_rrf": {
+        "count": 10,
+        "hit_rate_at_1": 0.8,
+        "hit_rate_at_3": 0.8,
+        "hit_rate_at_5": 0.9,
+        "mean_recall_at_5": 0.8,
+        "mrr": 0.82
+      },
+      "bm25_only": {
+        "count": 10,
+        "hit_rate_at_1": 0.7,
+        "hit_rate_at_3": 0.7,
+        "hit_rate_at_5": 0.8,
+        "mean_recall_at_5": 0.7,
+        "mrr": 0.725
+      },
+      "tfidf_only": {
+        "count": 10,
+        "hit_rate_at_1": 0.8,
+        "hit_rate_at_3": 0.8,
+        "hit_rate_at_5": 0.9,
+        "mean_recall_at_5": 0.8,
+        "mrr": 0.825
+      }
+    }
+  },
+  "generation_summary": {
+    "evaluated_items": 25,
+    "provider_used": "fallback",
+    "generation_mode": "archive_fallback_baseline",
+    "citation_adherence_rate": 1.0,
+    "no_filler_persona_rate": 1.0,
+    "mean_concept_coverage": 0.596,
+    "mean_grounding_overlap": 0.6204
+  },
+  "results": [
+    {
+      "id": "q01-separation-1965",
+      "split": "standard",
+      "category": "History",
+      "question": "How did you feel when Singapore separated from Malaysia in August 1965, and what vision did you set for the new nation?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-1965-separation-press-conference",
+        "lky-clean-and-green-garden-city",
+        "lky-1965-survival-heart-without-body",
+        "lky-state-intervention-social-discipline"
+      ],
+      "expected_doc_ids": [
+        "lky-1965-separation-press-conference",
+        "lky-1965-survival-heart-without-body"
+      ],
+      "hit_at_1": true,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 0.4,
+      "grounding_overlap": 0.6653,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"How did you feel when Singapore separated from Malaysia in August 1965, and what vision did you set for the new nation?\", my position is anchored in Press Conference on "
+    },
+    {
+      "id": "q02-third-world-oasis",
+      "split": "standard",
+      "category": "Economics",
+      "question": "How did Singapore attract multinational companies and transform from a poor port into a First World economy?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-third-world-to-first-oasis",
+        "lky-economic-development-trade-talent",
+        "lky-hdb-cpf-stakeholder-society",
+        "lky-1965-survival-heart-without-body"
+      ],
+      "expected_doc_ids": [
+        "lky-third-world-to-first-oasis",
+        "lky-economic-development-trade-talent"
+      ],
+      "hit_at_1": true,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 0.75,
+      "grounding_overlap": 0.6046,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"How did Singapore attract multinational companies and transform from a poor port into a First World economy?\", my position is anchored in Creating a First World Oasis in"
+    },
+    {
+      "id": "q03-pragmatism",
+      "split": "standard",
+      "category": "Governance",
+      "question": "Did you follow a specific political ideology or care about being politically correct?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-pragmatism-over-ideology",
+        "lky-geopolitics-us-china-equilibrium",
+        "lky-state-intervention-social-discipline",
+        "lky-third-world-to-first-oasis"
+      ],
+      "expected_doc_ids": [
+        "lky-pragmatism-over-ideology"
+      ],
+      "hit_at_1": true,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 0.5,
+      "grounding_overlap": 0.645,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"Did you follow a specific political ideology or care about being politically correct?\", my position is anchored in Pragmatism Over Dogma and Political Correctness (2000)"
+    },
+    {
+      "id": "q04-culture-destiny",
+      "split": "standard",
+      "category": "Culture & Society",
+      "question": "Why did you argue in Foreign Affairs that culture matters more than Western-style democracy?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-foreign-affairs-1994-culture-destiny",
+        "lky-geopolitics-us-china-equilibrium",
+        "lky-state-intervention-social-discipline",
+        "lky-1965-survival-heart-without-body"
+      ],
+      "expected_doc_ids": [
+        "lky-foreign-affairs-1994-culture-destiny"
+      ],
+      "hit_at_1": true,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 0.75,
+      "grounding_overlap": 0.672,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"Why did you argue in Foreign Affairs that culture matters more than Western-style democracy?\", my position is anchored in Culture Is Destiny: Conversation with Fareed Za"
+    },
+    {
+      "id": "q05-us-china",
+      "split": "standard",
+      "category": "Geopolitics",
+      "question": "How do you view China's rise relative to the United States, and can China become a Western liberal democracy?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-geopolitics-us-china-equilibrium",
+        "lky-small-states-asean-foreign-policy",
+        "lky-foreign-affairs-1994-culture-destiny",
+        "lky-meritocracy-human-nature"
+      ],
+      "expected_doc_ids": [
+        "lky-geopolitics-us-china-equilibrium"
+      ],
+      "hit_at_1": true,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 0.75,
+      "grounding_overlap": 0.5855,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"How do you view China's rise relative to the United States, and can China become a Western liberal democracy?\", my position is anchored in Grand Strategy on China, the U"
+    },
+    {
+      "id": "q06-small-states",
+      "split": "standard",
+      "category": "Geopolitics",
+      "question": "How can a small country survive and stay independent among much larger powers?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-small-states-asean-foreign-policy",
+        "lky-regrets-sacrifice-reflection",
+        "lky-1965-survival-heart-without-body",
+        "lky-bilingualism-education-human-capital"
+      ],
+      "expected_doc_ids": [
+        "lky-small-states-asean-foreign-policy",
+        "lky-1965-survival-heart-without-body"
+      ],
+      "hit_at_1": true,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 1.0,
+      "grounding_overlap": 0.641,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"How can a small country survive and stay independent among much larger powers?\", my position is anchored in Small States, Deterrence, and ASEAN Regional Balance (1990) ["
+    },
+    {
+      "id": "q07-meritocracy",
+      "split": "standard",
+      "category": "Governance",
+      "question": "Are all human beings equal, and why should a government prioritize meritocracy over equal outcomes?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-meritocracy-human-nature",
+        "lky-life-philosophy-challenge-curiosity",
+        "lky-pragmatism-over-ideology",
+        "lky-1965-separation-press-conference"
+      ],
+      "expected_doc_ids": [
+        "lky-meritocracy-human-nature"
+      ],
+      "hit_at_1": true,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 0.75,
+      "grounding_overlap": 0.6326,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"Are all human beings equal, and why should a government prioritize meritocracy over equal outcomes?\", my position is anchored in Meritocracy, Equal Opportunity, and Huma"
+    },
+    {
+      "id": "q08-corruption-cpib",
+      "split": "standard",
+      "category": "Governance",
+      "question": "How did you eliminate corruption in Singapore and build trust in the rule of law?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-cpib-anti-corruption-rule-of-law",
+        "lky-1965-separation-press-conference",
+        "lky-1965-survival-heart-without-body",
+        "lky-state-intervention-social-discipline"
+      ],
+      "expected_doc_ids": [
+        "lky-cpib-anti-corruption-rule-of-law"
+      ],
+      "hit_at_1": true,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 0.75,
+      "grounding_overlap": 0.6806,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"How did you eliminate corruption in Singapore and build trust in the rule of law?\", my position is anchored in Zero-Tolerance Anti-Corruption and the Rule of Law (2000) "
+    },
+    {
+      "id": "q09-hdb-cpf",
+      "split": "standard",
+      "category": "Social Policy",
+      "question": "Why was home ownership through HDB and CPF savings so important to nation-building?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-hdb-cpf-stakeholder-society",
+        "lky-leadership-succession-iron",
+        "lky-1965-survival-heart-without-body",
+        "lky-regrets-sacrifice-reflection"
+      ],
+      "expected_doc_ids": [
+        "lky-hdb-cpf-stakeholder-society"
+      ],
+      "hit_at_1": true,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 1.0,
+      "grounding_overlap": 0.6515,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"Why was home ownership through HDB and CPF savings so important to nation-building?\", my position is anchored in Home Ownership, HDB, and CPF as Nation-Building Pillars "
+    },
+    {
+      "id": "q10-water-newater",
+      "split": "standard",
+      "category": "Infrastructure",
+      "question": "Why did you treat water supply and NEWater technology as existential issues for Singapore?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-water-security-newater",
+        "lky-1965-survival-heart-without-body",
+        "lky-economic-development-trade-talent",
+        "lky-state-intervention-social-discipline"
+      ],
+      "expected_doc_ids": [
+        "lky-water-security-newater"
+      ],
+      "hit_at_1": true,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 0.75,
+      "grounding_overlap": 0.6552,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"Why did you treat water supply and NEWater technology as existential issues for Singapore?\", my position is anchored in Water Independence, Engineering Grit, and NEWater"
+    },
+    {
+      "id": "q11-clean-green",
+      "split": "standard",
+      "category": "Urban Policy",
+      "question": "Why did you focus on planting trees and keeping Singapore clean when the country was still poor?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-clean-and-green-garden-city",
+        "lky-religion-agnosticism-tolerance",
+        "lky-1965-survival-heart-without-body",
+        "lky-water-security-newater"
+      ],
+      "expected_doc_ids": [
+        "lky-clean-and-green-garden-city"
+      ],
+      "hit_at_1": true,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 0.75,
+      "grounding_overlap": 0.6198,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"Why did you focus on planting trees and keeping Singapore clean when the country was still poor?\", my position is anchored in Keep Singapore Clean and the Garden City Vi"
+    },
+    {
+      "id": "q12-bilingualism",
+      "split": "standard",
+      "category": "Education",
+      "question": "Why did you insist on bilingual education with both English and a mother tongue?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-bilingualism-education-human-capital",
+        "lky-meritocracy-human-nature",
+        "lky-state-intervention-social-discipline",
+        "lky-1965-survival-heart-without-body"
+      ],
+      "expected_doc_ids": [
+        "lky-bilingualism-education-human-capital"
+      ],
+      "hit_at_1": true,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 0.5,
+      "grounding_overlap": 0.7026,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"Why did you insist on bilingual education with both English and a mother tongue?\", my position is anchored in Bilingualism, Cultural Roots, and Human Capital (1978) [1]:"
+    },
+    {
+      "id": "q13-leadership-iron",
+      "split": "standard",
+      "category": "Leadership",
+      "question": "What qualities must a national leader possess, and how did you approach leadership succession?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-leadership-succession-iron",
+        "lky-state-intervention-social-discipline",
+        "lky-cpib-anti-corruption-rule-of-law",
+        "lky-bilingualism-education-human-capital"
+      ],
+      "expected_doc_ids": [
+        "lky-leadership-succession-iron"
+      ],
+      "hit_at_1": true,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 0.75,
+      "grounding_overlap": 0.6055,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"What qualities must a national leader possess, and how did you approach leadership succession?\", my position is anchored in Leadership Character, Conviction, and Success"
+    },
+    {
+      "id": "q14-life-aging",
+      "split": "standard",
+      "category": "Life Philosophy",
+      "question": "What is your personal philosophy on discipline, health, aging, and living a meaningful life?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-discipline-smoking-health-aging",
+        "lky-life-philosophy-challenge-curiosity",
+        "lky-clean-and-green-garden-city",
+        "lky-pragmatism-over-ideology"
+      ],
+      "expected_doc_ids": [
+        "lky-discipline-smoking-health-aging",
+        "lky-life-philosophy-challenge-curiosity"
+      ],
+      "hit_at_1": true,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 1.0,
+      "grounding_overlap": 0.5728,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"What is your personal philosophy on discipline, health, aging, and living a meaningful life?\", my position is anchored in Personal Discipline, Health, and Facing Mortali"
+    },
+    {
+      "id": "q15-modern-ai-extrapolation",
+      "split": "standard",
+      "category": "Modern Extrapolation",
+      "question": "How should a small open economy respond to rapid artificial intelligence disruption and worker displacement?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-economic-development-trade-talent",
+        "lky-small-states-asean-foreign-policy",
+        "lky-foreign-affairs-1994-culture-destiny",
+        "lky-hdb-cpf-stakeholder-society"
+      ],
+      "expected_doc_ids": [
+        "lky-economic-development-trade-talent",
+        "lky-bilingualism-education-human-capital",
+        "lky-meritocracy-human-nature"
+      ],
+      "hit_at_1": true,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 0.5,
+      "grounding_overlap": 0.5725,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"How should a small open economy respond to rapid artificial intelligence disruption and worker displacement?\", my position is anchored in Open Trade, Global Talent, and "
+    },
+    {
+      "id": "h01-paraphrase-divorce",
+      "split": "hard",
+      "category": "History (Zero-Keyword Paraphrase)",
+      "question": "Why did losing the northern hinterland leave the tiny port feeling like an organ severed from its torso?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-1965-survival-heart-without-body",
+        "lky-bilingualism-education-human-capital",
+        "lky-1965-separation-press-conference",
+        "lky-state-intervention-social-discipline"
+      ],
+      "expected_doc_ids": [
+        "lky-1965-survival-heart-without-body",
+        "lky-1965-separation-press-conference"
+      ],
+      "hit_at_1": true,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 1.0,
+      "grounding_overlap": 0.6276,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"Why did losing the northern hinterland leave the tiny port feeling like an organ severed from its torso?\", my position is anchored in Surviving Independence Against Impo"
+    },
+    {
+      "id": "h02-paraphrase-bribery",
+      "split": "hard",
+      "category": "Governance (Zero-Keyword Paraphrase)",
+      "question": "How do you stop ministers and civil servants from taking under-the-table kickbacks?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-cpib-anti-corruption-rule-of-law",
+        "lky-leadership-succession-iron",
+        "lky-life-philosophy-challenge-curiosity",
+        "lky-1965-separation-press-conference"
+      ],
+      "expected_doc_ids": [
+        "lky-cpib-anti-corruption-rule-of-law"
+      ],
+      "hit_at_1": true,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 0.5,
+      "grounding_overlap": 0.6447,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"How do you stop ministers and civil servants from taking under-the-table kickbacks?\", my position is anchored in Zero-Tolerance Anti-Corruption and the Rule of Law (2000"
+    },
+    {
+      "id": "h03-paraphrase-taxes-elites",
+      "split": "hard",
+      "category": "Economics (Zero-Keyword Paraphrase)",
+      "question": "What happens if you heavily tax high performers to enforce identical wealth across everyone?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-clean-and-green-garden-city",
+        "lky-water-security-newater",
+        "lky-cpib-anti-corruption-rule-of-law",
+        "lky-bilingualism-education-human-capital"
+      ],
+      "expected_doc_ids": [
+        "lky-meritocracy-human-nature"
+      ],
+      "hit_at_1": false,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 0.0,
+      "grounding_overlap": 0.5874,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"What happens if you heavily tax high performers to enforce identical wealth across everyone?\", my position is anchored in Keep Singapore Clean and the Garden City Vision"
+    },
+    {
+      "id": "h04-paraphrase-ancestral-tongue",
+      "split": "hard",
+      "category": "Education (Zero-Keyword Paraphrase)",
+      "question": "Why require students to keep their ancestral heritage dialect alongside the global business tongue?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-bilingualism-education-human-capital",
+        "lky-economic-development-trade-talent",
+        "lky-third-world-to-first-oasis",
+        "lky-meritocracy-human-nature"
+      ],
+      "expected_doc_ids": [
+        "lky-bilingualism-education-human-capital"
+      ],
+      "hit_at_1": true,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 0.5,
+      "grounding_overlap": 0.5679,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"Why require students to keep their ancestral heritage dialect alongside the global business tongue?\", my position is anchored in Bilingualism, Cultural Roots, and Human "
+    },
+    {
+      "id": "h05-paraphrase-subsidies",
+      "split": "hard",
+      "category": "Economics (Zero-Keyword Paraphrase)",
+      "question": "Should the state bail out sunset factories with tariffs to shield legacy jobs from global rivals?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-economic-development-trade-talent",
+        "lky-regrets-sacrifice-reflection",
+        "lky-state-intervention-social-discipline",
+        "lky-foreign-affairs-1994-culture-destiny"
+      ],
+      "expected_doc_ids": [
+        "lky-economic-development-trade-talent",
+        "lky-pragmatism-over-ideology"
+      ],
+      "hit_at_1": true,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 0.5,
+      "grounding_overlap": 0.5664,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"Should the state bail out sunset factories with tariffs to shield legacy jobs from global rivals?\", my position is anchored in Open Trade, Global Talent, and Continuous "
+    },
+    {
+      "id": "h06-paraphrase-tobacco-longevity",
+      "split": "hard",
+      "category": "Life (Zero-Keyword Paraphrase)",
+      "question": "How did you break a heavy nicotine habit overnight, and do you prefer clinging to frail old age?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-discipline-smoking-health-aging",
+        "lky-state-intervention-social-discipline",
+        "lky-1965-survival-heart-without-body",
+        "lky-geopolitics-us-china-equilibrium"
+      ],
+      "expected_doc_ids": [
+        "lky-discipline-smoking-health-aging"
+      ],
+      "hit_at_1": true,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 0.5,
+      "grounding_overlap": 0.5656,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"How did you break a heavy nicotine habit overnight, and do you prefer clinging to frail old age?\", my position is anchored in Personal Discipline, Health, and Facing Mor"
+    },
+    {
+      "id": "h07-paraphrase-god-clergy",
+      "split": "hard",
+      "category": "Philosophy (Zero-Keyword Paraphrase)",
+      "question": "Do you pray to a deity, and should priests or imams campaign inside parliament?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-clean-and-green-garden-city",
+        "lky-hdb-cpf-stakeholder-society",
+        "lky-1965-separation-press-conference",
+        "lky-geopolitics-us-china-equilibrium"
+      ],
+      "expected_doc_ids": [
+        "lky-religion-agnosticism-tolerance"
+      ],
+      "hit_at_1": false,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 0.0,
+      "grounding_overlap": 0.5777,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"Do you pray to a deity, and should priests or imams campaign inside parliament?\", my position is anchored in Keep Singapore Clean and the Garden City Vision (1968) [1]: "
+    },
+    {
+      "id": "h08-paraphrase-paternalism",
+      "split": "hard",
+      "category": "Society (Zero-Keyword Paraphrase)",
+      "question": "Was it overly intrusive to police etiquette, public noise, and residential mixing?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-state-intervention-social-discipline",
+        "lky-cpib-anti-corruption-rule-of-law",
+        "lky-clean-and-green-garden-city",
+        "lky-religion-agnosticism-tolerance"
+      ],
+      "expected_doc_ids": [
+        "lky-state-intervention-social-discipline",
+        "lky-hdb-cpf-stakeholder-society"
+      ],
+      "hit_at_1": true,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 0.0,
+      "grounding_overlap": 0.6511,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"Was it overly intrusive to police etiquette, public noise, and residential mixing?\", my position is anchored in Social Discipline and Unapologetic State Intervention (19"
+    },
+    {
+      "id": "h09-multi-hop-defense-diplomacy",
+      "split": "hard",
+      "category": "Geopolitics (Multi-Hop)",
+      "question": "How do you deter bigger neighbors militarily while inviting foreign multinationals to set up regional headquarters?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-third-world-to-first-oasis",
+        "lky-1965-survival-heart-without-body",
+        "lky-small-states-asean-foreign-policy",
+        "lky-water-security-newater"
+      ],
+      "expected_doc_ids": [
+        "lky-small-states-asean-foreign-policy",
+        "lky-third-world-to-first-oasis"
+      ],
+      "hit_at_1": true,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 0.5,
+      "grounding_overlap": 0.6025,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"How do you deter bigger neighbors militarily while inviting foreign multinationals to set up regional headquarters?\", my position is anchored in Creating a First World O"
+    },
+    {
+      "id": "h10-paraphrase-regrets",
+      "split": "hard",
+      "category": "Life (Zero-Keyword Paraphrase)",
+      "question": "Looking back at the personal cost of decades in office, do you wish you had chosen an easier path?",
+      "provider": "archive-fallback",
+      "mode": "archive_fallback",
+      "retrieved_doc_ids": [
+        "lky-regrets-sacrifice-reflection",
+        "lky-hdb-cpf-stakeholder-society",
+        "lky-bilingualism-education-human-capital",
+        "lky-1965-survival-heart-without-body"
+      ],
+      "expected_doc_ids": [
+        "lky-regrets-sacrifice-reflection"
+      ],
+      "hit_at_1": true,
+      "has_citation": true,
+      "no_filler_opening": true,
+      "concept_coverage": 0.5,
+      "grounding_overlap": 0.6128,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"Looking back at the personal cost of decades in office, do you wish you had chosen an easier path?\", my position is anchored in No Regrets: Weighing Personal Sacrifice A"
+    }
+  ]
+}

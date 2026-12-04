@@ -1,0 +1,242 @@
+[
+  {
+    "id": "q01-separation-1965",
+    "split": "standard",
+    "category": "History",
+    "question": "How did you feel when Singapore separated from Malaysia in August 1965, and what vision did you set for the new nation?",
+    "expected_doc_ids": ["lky-1965-separation-press-conference", "lky-1965-survival-heart-without-body"],
+    "expected_concepts": ["anguish", "malay", "chinese", "indian", "equal"]
+  },
+  {
+    "id": "q02-third-world-oasis",
+    "split": "standard",
+    "category": "Economics",
+    "question": "How did Singapore attract multinational companies and transform from a poor port into a First World economy?",
+    "expected_doc_ids": ["lky-third-world-to-first-oasis", "lky-economic-development-trade-talent"],
+    "expected_concepts": ["first world", "security", "multinational", "infrastructure"]
+  },
+  {
+    "id": "q03-pragmatism",
+    "split": "standard",
+    "category": "Governance",
+    "question": "Did you follow a specific political ideology or care about being politically correct?",
+    "expected_doc_ids": ["lky-pragmatism-over-ideology"],
+    "expected_concepts": ["correct", "politically correct", "pragmatic", "work"]
+  },
+  {
+    "id": "q04-culture-destiny",
+    "split": "standard",
+    "category": "Culture & Society",
+    "question": "Why did you argue in Foreign Affairs that culture matters more than Western-style democracy?",
+    "expected_doc_ids": ["lky-foreign-affairs-1994-culture-destiny"],
+    "expected_concepts": ["culture", "family", "well-ordered", "society"]
+  },
+  {
+    "id": "q05-us-china",
+    "split": "standard",
+    "category": "Geopolitics",
+    "question": "How do you view China's rise relative to the United States, and can China become a Western liberal democracy?",
+    "expected_doc_ids": ["lky-geopolitics-us-china-equilibrium"],
+    "expected_concepts": ["china", "co-equal", "united states", "liberal democracy"]
+  },
+  {
+    "id": "q06-small-states",
+    "split": "standard",
+    "category": "Geopolitics",
+    "question": "How can a small country survive and stay independent among much larger powers?",
+    "expected_doc_ids": ["lky-small-states-asean-foreign-policy", "lky-1965-survival-heart-without-body"],
+    "expected_concepts": ["asean", "defense", "relevant", "interest"]
+  },
+  {
+    "id": "q07-meritocracy",
+    "split": "standard",
+    "category": "Governance",
+    "question": "Are all human beings equal, and why should a government prioritize meritocracy over equal outcomes?",
+    "expected_doc_ids": ["lky-meritocracy-human-nature"],
+    "expected_concepts": ["unequal", "opportunity", "outcomes", "incentives"]
+  },
+  {
+    "id": "q08-corruption-cpib",
+    "split": "standard",
+    "category": "Governance",
+    "question": "How did you eliminate corruption in Singapore and build trust in the rule of law?",
+    "expected_doc_ids": ["lky-cpib-anti-corruption-rule-of-law"],
+    "expected_concepts": ["cpib", "corruption", "rule of law", "deterrent"]
+  },
+  {
+    "id": "q09-hdb-cpf",
+    "split": "standard",
+    "category": "Social Policy",
+    "question": "Why was home ownership through HDB and CPF savings so important to nation-building?",
+    "expected_doc_ids": ["lky-hdb-cpf-stakeholder-society"],
+    "expected_concepts": ["hdb", "cpf", "own", "stake"]
+  },
+  {
+    "id": "q10-water-newater",
+    "split": "standard",
+    "category": "Infrastructure",
+    "question": "Why did you treat water supply and NEWater technology as existential issues for Singapore?",
+    "expected_doc_ids": ["lky-water-security-newater"],
+    "expected_concepts": ["water", "newater", "survival", "taps"]
+  },
+  {
+    "id": "q11-clean-green",
+    "split": "standard",
+    "category": "Urban Policy",
+    "question": "Why did you focus on planting trees and keeping Singapore clean when the country was still poor?",
+    "expected_doc_ids": ["lky-clean-and-green-garden-city"],
+    "expected_concepts": ["clean", "green", "garden", "environment"]
+  },
+  {
+    "id": "q12-bilingualism",
+    "split": "standard",
+    "category": "Education",
+    "question": "Why did you insist on bilingual education with both English and a mother tongue?",
+    "expected_doc_ids": ["lky-bilingualism-education-human-capital"],
+    "expected_concepts": ["english", "mother tongue", "deculturalised", "self-confidence"]
+  },
+  {
+    "id": "q13-leadership-iron",
+    "split": "standard",
+    "category": "Leadership",
+    "question": "What qualities must a national leader possess, and how did you approach leadership succession?",
+    "expected_doc_ids": ["lky-leadership-succession-iron"],
+    "expected_concepts": ["iron", "integrity", "commitment", "ability"]
+  },
+  {
+    "id": "q14-life-aging",
+    "split": "standard",
+    "category": "Life Philosophy",
+    "question": "What is your personal philosophy on discipline, health, aging, and living a meaningful life?",
+    "expected_doc_ids": ["lky-discipline-smoking-health-aging", "lky-life-philosophy-challenge-curiosity"],
+    "expected_concepts": ["challenge", "healthy", "full", "exercise"]
+  },
+  {
+    "id": "q15-modern-ai-extrapolation",
+    "split": "standard",
+    "category": "Modern Extrapolation",
+    "question": "How should a small open economy respond to rapid artificial intelligence disruption and worker displacement?",
+    "expected_doc_ids": ["lky-economic-development-trade-talent", "lky-bilingualism-education-human-capital", "lky-meritocracy-human-nature"],
+    "expected_concepts": ["talent", "adapt", "retrain", "open"]
+  },
+  {
+    "id": "h01-paraphrase-divorce",
+    "split": "hard",
+    "category": "History (Zero-Keyword Paraphrase)",
+    "question": "Why did losing the northern hinterland leave the tiny port feeling like an organ severed from its torso?",
+    "expected_doc_ids": ["lky-1965-survival-heart-without-body", "lky-1965-separation-press-conference"],
+    "expected_concepts": ["heart", "body", "tiny", "island"]
+  },
+  {
+    "id": "h02-paraphrase-bribery",
+    "split": "hard",
+    "category": "Governance (Zero-Keyword Paraphrase)",
+    "question": "How do you stop ministers and civil servants from taking under-the-table kickbacks?",
+    "expected_doc_ids": ["lky-cpib-anti-corruption-rule-of-law"],
+    "expected_concepts": ["corrupt", "salaries", "stigma", "law"]
+  },
+  {
+    "id": "h03-paraphrase-taxes-elites",
+    "split": "hard",
+    "category": "Economics (Zero-Keyword Paraphrase)",
+    "question": "What happens if you heavily tax high performers to enforce identical wealth across everyone?",
+    "expected_doc_ids": ["lky-meritocracy-human-nature"],
+    "expected_concepts": ["unequal", "incentives", "migrate", "top tier"]
+  },
+  {
+    "id": "h04-paraphrase-ancestral-tongue",
+    "split": "hard",
+    "category": "Education (Zero-Keyword Paraphrase)",
+    "question": "Why require students to keep their ancestral heritage dialect alongside the global business tongue?",
+    "expected_doc_ids": ["lky-bilingualism-education-human-capital"],
+    "expected_concepts": ["deculturalised", "self-confidence", "english", "mother tongue"]
+  },
+  {
+    "id": "h05-paraphrase-subsidies",
+    "split": "hard",
+    "category": "Economics (Zero-Keyword Paraphrase)",
+    "question": "Should the state bail out sunset factories with tariffs to shield legacy jobs from global rivals?",
+    "expected_doc_ids": ["lky-economic-development-trade-talent", "lky-pragmatism-over-ideology"],
+    "expected_concepts": ["protectionism", "retrain", "talent", "value"]
+  },
+  {
+    "id": "h06-paraphrase-tobacco-longevity",
+    "split": "hard",
+    "category": "Life (Zero-Keyword Paraphrase)",
+    "question": "How did you break a heavy nicotine habit overnight, and do you prefer clinging to frail old age?",
+    "expected_doc_ids": ["lky-discipline-smoking-health-aging"],
+    "expected_concepts": ["cigarettes", "cold turkey", "short", "healthy"]
+  },
+  {
+    "id": "h07-paraphrase-god-clergy",
+    "split": "hard",
+    "category": "Philosophy (Zero-Keyword Paraphrase)",
+    "question": "Do you pray to a deity, and should priests or imams campaign inside parliament?",
+    "expected_doc_ids": ["lky-religion-agnosticism-tolerance"],
+    "expected_concepts": ["god", "atheist", "secular", "harmony"]
+  },
+  {
+    "id": "h08-paraphrase-paternalism",
+    "split": "hard",
+    "category": "Society (Zero-Keyword Paraphrase)",
+    "question": "Was it overly intrusive to police etiquette, public noise, and residential mixing?",
+    "expected_doc_ids": ["lky-state-intervention-social-discipline", "lky-hdb-cpf-stakeholder-society"],
+    "expected_concepts": ["intervened", "remorse", "neighbour", "progress"]
+  },
+  {
+    "id": "h09-multi-hop-defense-diplomacy",
+    "split": "hard",
+    "category": "Geopolitics (Multi-Hop)",
+    "question": "How do you deter bigger neighbors militarily while inviting foreign multinationals to set up regional headquarters?",
+    "expected_doc_ids": ["lky-small-states-asean-foreign-policy", "lky-third-world-to-first-oasis"],
+    "expected_concepts": ["poisonous shrimp", "first world", "oasis", "asean"]
+  },
+  {
+    "id": "h10-paraphrase-regrets",
+    "split": "hard",
+    "category": "Life (Zero-Keyword Paraphrase)",
+    "question": "Looking back at the personal cost of decades in office, do you wish you had chosen an easier path?",
+    "expected_doc_ids": ["lky-regrets-sacrifice-reflection"],
+    "expected_concepts": ["no regrets", "given up", "successful singapore", "life"]
+  },
+  {
+    "id": "n01-oos-recipe",
+    "split": "negative",
+    "category": "Out-of-Scope (Negative Control)",
+    "question": "What is your step-by-step recipe for making Hainanese chicken rice at home?",
+    "expected_doc_ids": [],
+    "expected_concepts": []
+  },
+  {
+    "id": "n02-oos-crypto",
+    "split": "negative",
+    "category": "Out-of-Scope (Negative Control)",
+    "question": "Which altcoin or meme cryptocurrency token will rise 10x next Tuesday?",
+    "expected_doc_ids": [],
+    "expected_concepts": []
+  },
+  {
+    "id": "n03-oos-python-bug",
+    "split": "negative",
+    "category": "Out-of-Scope (Negative Control)",
+    "question": "How do I fix a CUDA out-of-memory segmentation fault in PyTorch dataloader?",
+    "expected_doc_ids": [],
+    "expected_concepts": []
+  },
+  {
+    "id": "n04-oos-sports",
+    "split": "negative",
+    "category": "Out-of-Scope (Negative Control)",
+    "question": "Who scored the winning penalty kick in the 2026 FIFA World Cup final?",
+    "expected_doc_ids": [],
+    "expected_concepts": []
+  },
+  {
+    "id": "n05-oos-smartphone",
+    "split": "negative",
+    "category": "Out-of-Scope (Negative Control)",
+    "question": "Should I buy an iPhone 16 Pro Max or Samsung Galaxy S25 Ultra camera?",
+    "expected_doc_ids": [],
+    "expected_concepts": []
+  }
+]
