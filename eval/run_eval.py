@@ -9,14 +9,12 @@ import re
 from datetime import datetime, timezone
 from typing import Any
 
-import numpy as np
-
 from app.config import DATA_PATH, EVAL_DATASET_PATH, EVAL_REPORT_PATH, get_settings, resolve_provider
 from app.llm import generate_judge_completion, generate_lky_response
 from app.rag import HybridRetriever, compute_lexical_overlap, tokenize
 
 
-def _dedupe_docs(retriever: HybridRetriever, order: np.ndarray, limit: int = 5) -> list[str]:
+def _dedupe_docs(retriever: HybridRetriever, order: list[int], limit: int = 5) -> list[str]:
     seen: set[str] = set()
     docs: list[str] = []
     for idx in order:
@@ -52,11 +50,11 @@ def _score_retrieval_subset(
                 ranked_docs = [r.chunk.doc_id for r in retriever.retrieve(query, top_k=5)]
             elif mode == "bm25_only":
                 scores = retriever.bm25.get_scores(tokenize(query))
-                order = np.argsort(-scores)
+                order = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)
                 ranked_docs = _dedupe_docs(retriever, order, limit=5)
             else:
                 scores = retriever.tfidf_scores(query)
-                order = np.argsort(-scores)
+                order = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)
                 ranked_docs = _dedupe_docs(retriever, order, limit=5)
 
             if ranked_docs and ranked_docs[0] in expected:

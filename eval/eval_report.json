@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-04T14:06:01.678408+00:00",
+  "generated_at": "2026-12-04T15:13:37.853827+00:00",
   "corpus_documents": 20,
   "corpus_chunks": 40,
   "retrieval_summary": {
     "count": 25,
-    "hit_rate_at_1": 0.92,
+    "hit_rate_at_1": 0.88,
     "hit_rate_at_3": 0.92,
-    "hit_rate_at_5": 0.96,
-    "mean_recall_at_5": 0.9067,
-    "mrr": 0.928
+    "hit_rate_at_5": 0.92,
+    "mean_recall_at_5": 0.8667,
+    "mrr": 0.9
   },
   "retrieval_hard_summary": {
     "count": 10,
-    "hit_rate_at_1": 0.8,
+    "hit_rate_at_1": 0.7,
     "hit_rate_at_3": 0.8,
-    "hit_rate_at_5": 0.9,
-    "mean_recall_at_5": 0.8,
-    "mrr": 0.82
+    "hit_rate_at_5": 0.8,
+    "mean_recall_at_5": 0.7,
+    "mrr": 0.75
   },
   "negative_control_summary": {
     "negative_count": 5,
@@ -27,11 +27,11 @@
     "overall": {
       "hybrid_rrf": {
         "count": 25,
-        "hit_rate_at_1": 0.92,
+        "hit_rate_at_1": 0.88,
         "hit_rate_at_3": 0.92,
-        "hit_rate_at_5": 0.96,
-        "mean_recall_at_5": 0.9067,
-        "mrr": 0.928
+        "hit_rate_at_5": 0.92,
+        "mean_recall_at_5": 0.8667,
+        "mrr": 0.9
       },
       "bm25_only": {
         "count": 25,
@@ -43,11 +43,11 @@
       },
       "tfidf_only": {
         "count": 25,
-        "hit_rate_at_1": 0.92,
+        "hit_rate_at_1": 0.88,
         "hit_rate_at_3": 0.92,
         "hit_rate_at_5": 0.96,
         "mean_recall_at_5": 0.9067,
-        "mrr": 0.93
+        "mrr": 0.908
       }
     },
     "standard": {
@@ -79,11 +79,11 @@
     "hard": {
       "hybrid_rrf": {
         "count": 10,
-        "hit_rate_at_1": 0.8,
+        "hit_rate_at_1": 0.7,
         "hit_rate_at_3": 0.8,
-        "hit_rate_at_5": 0.9,
-        "mean_recall_at_5": 0.8,
-        "mrr": 0.82
+        "hit_rate_at_5": 0.8,
+        "mean_recall_at_5": 0.7,
+        "mrr": 0.75
       },
       "bm25_only": {
         "count": 10,
@@ -95,11 +95,11 @@
       },
       "tfidf_only": {
         "count": 10,
-        "hit_rate_at_1": 0.8,
+        "hit_rate_at_1": 0.7,
         "hit_rate_at_3": 0.8,
         "hit_rate_at_5": 0.9,
         "mean_recall_at_5": 0.8,
-        "mrr": 0.825
+        "mrr": 0.77
       }
     }
   },
@@ -109,8 +109,8 @@
     "generation_mode": "archive_fallback_baseline",
     "citation_adherence_rate": 1.0,
     "no_filler_persona_rate": 1.0,
-    "mean_concept_coverage": 0.596,
-    "mean_grounding_overlap": 0.6204
+    "mean_concept_coverage": 0.586,
+    "mean_grounding_overlap": 0.6094
   },
   "results": [
     {
@@ -134,7 +134,7 @@
       "has_citation": true,
       "no_filler_opening": true,
       "concept_coverage": 0.4,
-      "grounding_overlap": 0.6653,
+      "grounding_overlap": 0.6266,
       "answer_preview": "Look closely at the historical record rather than abstract theory. On \"How did you feel when Singapore separated from Malaysia in August 1965, and what vision did you set for the new nation?\", my position is anchored in Press Conference on "
     },
     {
@@ -146,8 +146,8 @@
       "mode": "archive_fallback",
       "retrieved_doc_ids": [
         "lky-third-world-to-first-oasis",
-        "lky-economic-development-trade-talent",
         "lky-hdb-cpf-stakeholder-society",
+        "lky-economic-development-trade-talent",
         "lky-1965-survival-heart-without-body"
       ],
       "expected_doc_ids": [
@@ -158,7 +158,7 @@
       "has_citation": true,
       "no_filler_opening": true,
       "concept_coverage": 0.75,
-      "grounding_overlap": 0.6046,
+      "grounding_overlap": 0.5936,
       "answer_preview": "Look closely at the historical record rather than abstract theory. On \"How did Singapore attract multinational companies and transform from a poor port into a First World economy?\", my position is anchored in Creating a First World Oasis in"
     },
     {
@@ -170,9 +170,9 @@
       "mode": "archive_fallback",
       "retrieved_doc_ids": [
         "lky-pragmatism-over-ideology",
-        "lky-geopolitics-us-china-equilibrium",
-        "lky-state-intervention-social-discipline",
-        "lky-third-world-to-first-oasis"
+        "lky-third-world-to-first-oasis",
+        "lky-regrets-sacrifice-reflection",
+        "lky-geopolitics-us-china-equilibrium"
       ],
       "expected_doc_ids": [
         "lky-pragmatism-over-ideology"
@@ -180,8 +180,8 @@
       "hit_at_1": true,
       "has_citation": true,
       "no_filler_opening": true,
-      "concept_coverage": 0.5,
-      "grounding_overlap": 0.645,
+      "concept_coverage": 0.75,
+      "grounding_overlap": 0.5602,
       "answer_preview": "Look closely at the historical record rather than abstract theory. On \"Did you follow a specific political ideology or care about being politically correct?\", my position is anchored in Pragmatism Over Dogma and Political Correctness (2000)"
     },
     {
@@ -287,8 +287,8 @@
       "retrieved_doc_ids": [
         "lky-cpib-anti-corruption-rule-of-law",
         "lky-1965-separation-press-conference",
-        "lky-1965-survival-heart-without-body",
-        "lky-state-intervention-social-discipline"
+        "lky-water-security-newater",
+        "lky-small-states-asean-foreign-policy"
       ],
       "expected_doc_ids": [
         "lky-cpib-anti-corruption-rule-of-law"
@@ -297,7 +297,7 @@
       "has_citation": true,
       "no_filler_opening": true,
       "concept_coverage": 0.75,
-      "grounding_overlap": 0.6806,
+      "grounding_overlap": 0.6461,
       "answer_preview": "Look closely at the historical record rather than abstract theory. On \"How did you eliminate corruption in Singapore and build trust in the rule of law?\", my position is anchored in Zero-Tolerance Anti-Corruption and the Rule of Law (2000) "
     },
     {
@@ -334,7 +334,7 @@
         "lky-water-security-newater",
         "lky-1965-survival-heart-without-body",
         "lky-economic-development-trade-talent",
-        "lky-state-intervention-social-discipline"
+        "lky-1965-separation-press-conference"
       ],
       "expected_doc_ids": [
         "lky-water-security-newater"
@@ -343,7 +343,7 @@
       "has_citation": true,
       "no_filler_opening": true,
       "concept_coverage": 0.75,
-      "grounding_overlap": 0.6552,
+      "grounding_overlap": 0.6286,
       "answer_preview": "Look closely at the historical record rather than abstract theory. On \"Why did you treat water supply and NEWater technology as existential issues for Singapore?\", my position is anchored in Water Independence, Engineering Grit, and NEWater"
     },
     {
@@ -356,7 +356,7 @@
       "retrieved_doc_ids": [
         "lky-clean-and-green-garden-city",
         "lky-religion-agnosticism-tolerance",
-        "lky-1965-survival-heart-without-body",
+        "lky-economic-development-trade-talent",
         "lky-water-security-newater"
       ],
       "expected_doc_ids": [
@@ -366,7 +366,7 @@
       "has_citation": true,
       "no_filler_opening": true,
       "concept_coverage": 0.75,
-      "grounding_overlap": 0.6198,
+      "grounding_overlap": 0.5997,
       "answer_preview": "Look closely at the historical record rather than abstract theory. On \"Why did you focus on planting trees and keeping Singapore clean when the country was still poor?\", my position is anchored in Keep Singapore Clean and the Garden City Vi"
     },
     {
@@ -380,7 +380,7 @@
         "lky-bilingualism-education-human-capital",
         "lky-meritocracy-human-nature",
         "lky-state-intervention-social-discipline",
-        "lky-1965-survival-heart-without-body"
+        "lky-third-world-to-first-oasis"
       ],
       "expected_doc_ids": [
         "lky-bilingualism-education-human-capital"
@@ -389,7 +389,7 @@
       "has_citation": true,
       "no_filler_opening": true,
       "concept_coverage": 0.5,
-      "grounding_overlap": 0.7026,
+      "grounding_overlap": 0.6727,
       "answer_preview": "Look closely at the historical record rather than abstract theory. On \"Why did you insist on bilingual education with both English and a mother tongue?\", my position is anchored in Bilingualism, Cultural Roots, and Human Capital (1978) [1]:"
     },
     {
@@ -425,8 +425,8 @@
       "retrieved_doc_ids": [
         "lky-discipline-smoking-health-aging",
         "lky-life-philosophy-challenge-curiosity",
-        "lky-clean-and-green-garden-city",
-        "lky-pragmatism-over-ideology"
+        "lky-pragmatism-over-ideology",
+        "lky-clean-and-green-garden-city"
       ],
       "expected_doc_ids": [
         "lky-discipline-smoking-health-aging",
@@ -435,8 +435,8 @@
       "hit_at_1": true,
       "has_citation": true,
       "no_filler_opening": true,
-      "concept_coverage": 1.0,
-      "grounding_overlap": 0.5728,
+      "concept_coverage": 0.25,
+      "grounding_overlap": 0.5629,
       "answer_preview": "Look closely at the historical record rather than abstract theory. On \"What is your personal philosophy on discipline, health, aging, and living a meaningful life?\", my position is anchored in Personal Discipline, Health, and Facing Mortali"
     },
     {
@@ -545,7 +545,7 @@
         "lky-bilingualism-education-human-capital",
         "lky-economic-development-trade-talent",
         "lky-third-world-to-first-oasis",
-        "lky-meritocracy-human-nature"
+        "lky-clean-and-green-garden-city"
       ],
       "expected_doc_ids": [
         "lky-bilingualism-education-human-capital"
@@ -554,7 +554,7 @@
       "has_citation": true,
       "no_filler_opening": true,
       "concept_coverage": 0.5,
-      "grounding_overlap": 0.5679,
+      "grounding_overlap": 0.6028,
       "answer_preview": "Look closely at the historical record rather than abstract theory. On \"Why require students to keep their ancestral heritage dialect alongside the global business tongue?\", my position is anchored in Bilingualism, Cultural Roots, and Human "
     },
     {
@@ -613,9 +613,9 @@
       "mode": "archive_fallback",
       "retrieved_doc_ids": [
         "lky-clean-and-green-garden-city",
-        "lky-hdb-cpf-stakeholder-society",
         "lky-1965-separation-press-conference",
-        "lky-geopolitics-us-china-equilibrium"
+        "lky-foreign-affairs-1994-culture-destiny",
+        "lky-hdb-cpf-stakeholder-society"
       ],
       "expected_doc_ids": [
         "lky-religion-agnosticism-tolerance"
@@ -623,8 +623,8 @@
       "hit_at_1": false,
       "has_citation": true,
       "no_filler_opening": true,
-      "concept_coverage": 0.0,
-      "grounding_overlap": 0.5777,
+      "concept_coverage": 0.25,
+      "grounding_overlap": 0.5798,
       "answer_preview": "Look closely at the historical record rather than abstract theory. On \"Do you pray to a deity, and should priests or imams campaign inside parliament?\", my position is anchored in Keep Singapore Clean and the Garden City Vision (1968) [1]: "
     },
     {
@@ -683,20 +683,20 @@
       "provider": "archive-fallback",
       "mode": "archive_fallback",
       "retrieved_doc_ids": [
+        "lky-1965-survival-heart-without-body",
         "lky-regrets-sacrifice-reflection",
         "lky-hdb-cpf-stakeholder-society",
-        "lky-bilingualism-education-human-capital",
-        "lky-1965-survival-heart-without-body"
+        "lky-bilingualism-education-human-capital"
       ],
       "expected_doc_ids": [
         "lky-regrets-sacrifice-reflection"
       ],
-      "hit_at_1": true,
+      "hit_at_1": false,
       "has_citation": true,
       "no_filler_opening": true,
       "concept_coverage": 0.5,
-      "grounding_overlap": 0.6128,
-      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"Looking back at the personal cost of decades in office, do you wish you had chosen an easier path?\", my position is anchored in No Regrets: Weighing Personal Sacrifice A"
+      "grounding_overlap": 0.5557,
+      "answer_preview": "Look closely at the historical record rather than abstract theory. On \"Looking back at the personal cost of decades in office, do you wish you had chosen an easier path?\", my position is anchored in Surviving Independence Against Impossible"
     }
   ]
 }

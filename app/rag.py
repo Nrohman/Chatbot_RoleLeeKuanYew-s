@@ -1,17 +1,14 @@
-"""Lightweight, generalizable Hybrid RAG engine (BM25 + TF-IDF Sparse Dot + RRF + Confidence Threshold)."""
+"""Zero-bloat Pure-Python Hybrid RAG engine (BM25Okapi + Word/Char TF-IDF + RRF + Threshold)."""
 
 from __future__ import annotations
 
 import json
 import math
 import re
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
-
-import numpy as np
-from rank_bm25 import BM25Okapi
-from sklearn.feature_extraction.text import TfidfVectorizer
 
 STOPWORDS = frozenset({
     "a", "an", "and", "are", "as", "at", "be", "but", "by", "do", "does",
@@ -24,7 +21,17 @@ STOPWORDS = frozenset({
     "kuan", "yew",
 })
 
-# Only standard geographic/institutional acronyms (no test-set synonym tuning)
+ENGLISH_STOPWORDS = STOPWORDS | frozenset({
+    "all", "also", "am", "any", "because", "been", "before", "being",
+    "between", "both", "can", "could", "did", "down", "during", "each",
+    "even", "few", "further", "get", "got", "here", "herself", "himself",
+    "itself", "just", "more", "most", "much", "must", "myself", "never",
+    "now", "off", "once", "only", "other", "ought", "ours", "ourselves",
+    "over", "own", "same", "should", "some", "such", "than", "themselves",
+    "there", "these", "those", "through", "too", "under", "until", "up",
+    "very", "while", "whom", "yourself", "yourselves",
+})
+
 ACRONYM_EXPANSIONS: dict[str, str] = {
     "sg": "singapore",
     "usa": "united states",
@@ -42,10 +49,119 @@ def tokenize(text: str) -> list[str]:
 
 
 def expand_acronyms(query: str) -> str:
-    """Expand standard acronyms only without any benchmark-specific synonym lists."""
+    """Expand standard acronyms only without benchmark-specific synonym lists."""
     raw_tokens = re.findall(r"[a-z0-9]+", query.lower())
     extra = [ACRONYM_EXPANSIONS[t] for t in raw_tokens if t in ACRONYM_EXPANSIONS]
     return f"{query} {' '.join(extra)}" if extra else query
+
+
+def _word_ngrams(text: str) -> list[str]:
+    words = [w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) > 1 and w not in ENGLISH_STOPWORDS]
+    grams = list(words)
+    for i in range(len(words) - 1):
+        grams.append(f"{words[i]} {words[i + 1]}")
+    return grams
+
+
+def _char_wb_ngrams(text: str, min_n: int = 3, max_n: int = 5) -> list[str]:
+    grams: list[str] = []
+    for word in re.findall(r"[a-z0-9]+", text.lower()):
+        padded = f" {word} "
+        length = len(padded)
+        for n in range(min_n, max_n + 1):
+            if length < n:
+                continue
+            for i in range(length - n + 1):
+                grams.append(padded[i : i + n])
+    return grams
+
+
+class SparseTfidfIndex:
+    """Pure-Python sublinear TF-IDF index with smooth IDF and L2-normalized sparse vectors."""
+
+    def __init__(self, texts: list[str], extractor: Any) -> None:
+        self.extractor = extractor
+        n_docs = len(texts)
+        raw_counts = [Counter(extractor(t)) for t in texts]
+
+        df: Counter[str] = Counter()
+        for counts in raw_counts:
+            df.update(counts.keys())
+
+        self.idf: dict[str, float] = {
+            term: math.log((1.0 + n_docs) / (1.0 + freq)) + 1.0
+            for term, freq in df.items()
+        }
+        self.doc_vectors: list[dict[str, float]] = [
+            self._vectorize_counts(counts) for counts in raw_counts
+        ]
+
+    def _vectorize_counts(self, counts: Counter[str]) -> dict[str, float]:
+        vec: dict[str, float] = {}
+        norm_sq = 0.0
+        for term, cnt in counts.items():
+            idf = self.idf.get(term)
+            if idf is None:
+                continue
+            weight = (1.0 + math.log(cnt)) * idf
+            vec[term] = weight
+            norm_sq += weight * weight
+        if norm_sq > 0.0:
+            inv_norm = 1.0 / math.sqrt(norm_sq)
+            for term in vec:
+                vec[term] *= inv_norm
+        return vec
+
+    def scores(self, query: str) -> list[float]:
+        q_vec = self._vectorize_counts(Counter(self.extractor(query)))
+        if not q_vec:
+            return [0.0] * len(self.doc_vectors)
+        return [
+            sum(q_val * doc_vec.get(term, 0.0) for term, q_val in q_vec.items())
+            for doc_vec in self.doc_vectors
+        ]
+
+
+class PureBM25:
+    """Pure-Python BM25Okapi scorer matching standard Robertson-Walker weighting."""
+
+    def __init__(self, corpus_tokens: list[list[str]], k1: float = 1.5, b: float = 0.75) -> None:
+        self.k1 = k1
+        self.b = b
+        self.n_docs = len(corpus_tokens)
+        self.doc_freqs = [Counter(doc) for doc in corpus_tokens]
+        self.doc_lens = [len(doc) for doc in corpus_tokens]
+        self.avgdl = sum(self.doc_lens) / max(1, self.n_docs)
+
+        df: Counter[str] = Counter()
+        for doc_cnt in self.doc_freqs:
+            df.update(doc_cnt.keys())
+
+        idf_sum = 0.0
+        raw_idf: dict[str, float] = {}
+        for word, freq in df.items():
+            val = math.log(self.n_docs - freq + 0.5) - math.log(freq + 0.5)
+            raw_idf[word] = val
+            idf_sum += val
+
+        avg_idf = idf_sum / max(1, len(raw_idf))
+        eps = 0.25 * avg_idf
+        self.idf = {word: (val if val >= 0 else eps) for word, val in raw_idf.items()}
+
+    def get_scores(self, query_tokens: list[str]) -> list[float]:
+        scores = [0.0] * self.n_docs
+        for q in query_tokens:
+            idf = self.idf.get(q)
+            if idf is None:
+                continue
+            for idx, doc_cnt in enumerate(self.doc_freqs):
+                freq = doc_cnt.get(q, 0)
+                if freq == 0:
+                    continue
+                dl = self.doc_lens[idx]
+                denom = freq + self.k1 * (1.0 - self.b + self.b * dl / self.avgdl)
+                scores[idx] += idf * (freq * (self.k1 + 1.0)) / denom
+        return scores
 
 
 @dataclass(frozen=True)
@@ -104,7 +220,7 @@ def chunk_document(doc: dict[str, Any], max_words: int = 160, overlap_words: int
 
 
 class HybridRetriever:
-    """Generalizable Hybrid RAG combining BM25, L2-normalized Word+Char TF-IDF dot product, and RRF."""
+    """Zero-dependency Hybrid RAG combining Pure-Python BM25, Word+Char TF-IDF, and RRF."""
 
     MIN_TFIDF_THRESHOLD = 0.070
     MIN_BM25_THRESHOLD = 3.4
@@ -119,34 +235,20 @@ class HybridRetriever:
             self.chunks.extend(chunk_document(doc))
 
         tokenized_corpus = [tokenize(c.search_text) for c in self.chunks]
-        self.bm25 = BM25Okapi(tokenized_corpus)
+        self.bm25 = PureBM25(tokenized_corpus)
 
-        self.word_vectorizer = TfidfVectorizer(
-            ngram_range=(1, 2),
-            stop_words="english",
-            sublinear_tf=True,
-            dtype=np.float32,
-        )
-        self.char_vectorizer = TfidfVectorizer(
-            analyzer="char_wb",
-            ngram_range=(3, 5),
-            sublinear_tf=True,
-            dtype=np.float32,
-        )
         texts = [c.search_text for c in self.chunks]
-        self.word_matrix = self.word_vectorizer.fit_transform(texts)
-        self.char_matrix = self.char_vectorizer.fit_transform(texts)
+        self.word_index = SparseTfidfIndex(texts, _word_ngrams)
+        self.char_index = SparseTfidfIndex(texts, _char_wb_ngrams)
 
-    def tfidf_scores(self, query: str) -> np.ndarray:
-        """Compute hybrid word+char cosine similarity via sparse dot product."""
-        q_word = self.word_vectorizer.transform([query])
-        q_char = self.char_vectorizer.transform([query])
-        word_sim = (self.word_matrix @ q_word.T).toarray().ravel()
-        char_sim = (self.char_matrix @ q_char.T).toarray().ravel()
-        return 0.7 * word_sim + 0.3 * char_sim
+    def tfidf_scores(self, query: str) -> list[float]:
+        """Compute hybrid word+char cosine similarity."""
+        word_sim = self.word_index.scores(query)
+        char_sim = self.char_index.scores(query)
+        return [0.7 * w + 0.3 * c for w, c in zip(word_sim, char_sim)]
 
     def is_relevant(self, items: list[RetrievedChunk]) -> bool:
-        """Require both lexical (BM25) and semantic/morphological (TF-IDF) confidence to avoid noise matches."""
+        """Require both lexical (BM25) and semantic/morphological (TF-IDF) confidence."""
         if not items:
             return False
         top = items[0]
@@ -172,11 +274,11 @@ class HybridRetriever:
         bm25_scores = self.bm25.get_scores(query_tokens)
         tfidf_scores = self.tfidf_scores(expanded)
 
-        bm25_order = np.argsort(-bm25_scores)
-        tfidf_order = np.argsort(-tfidf_scores)
+        bm25_order = sorted(range(len(self.chunks)), key=lambda i: bm25_scores[i], reverse=True)
+        tfidf_order = sorted(range(len(self.chunks)), key=lambda i: tfidf_scores[i], reverse=True)
 
-        bm25_ranks = {int(idx): rank + 1 for rank, idx in enumerate(bm25_order)}
-        tfidf_ranks = {int(idx): rank + 1 for rank, idx in enumerate(tfidf_order)}
+        bm25_ranks = {idx: rank + 1 for rank, idx in enumerate(bm25_order)}
+        tfidf_ranks = {idx: rank + 1 for rank, idx in enumerate(tfidf_order)}
 
         q_lower = expanded.lower()
         q_token_set = set(query_tokens)
