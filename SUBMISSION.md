@@ -1,8 +1,8 @@
 # Challenge Submission Guide — Section 3: "What Would Lee Kuan Yew Do?"
 
 Before submitting:
-1. Push this folder to a **public GitHub repo** (test in Incognito).
-2. Deploy to **Hugging Face Spaces (Docker)** or **Render** (see `README.md`), then replace `<YOUR-PUBLIC-DEMO-URL>` and `<YOUR-PUBLIC-GITHUB-REPO-URL>`.
+1. Verify `https://github.com/Nrohman/Chatbot_RoleLeeKuanYew-s` opens cleanly in an **Incognito / Signed Out** browser window (visibility = Public).
+2. Deploy to **Hugging Face Spaces (Docker)** or **Render** (see `README.md`), then replace `<YOUR-PUBLIC-DEMO-URL>` below.
 
 ---
 
@@ -32,7 +32,7 @@ The clean 2-pane web interface displays Lee Kuan Yew's cited answers (`[1]`, `[2
 
 ## Field 2: Repository/Workflow Links
 
-`<YOUR-PUBLIC-GITHUB-REPO-URL>`
+https://github.com/Nrohman/Chatbot_RoleLeeKuanYew-s
 
 ---
 
